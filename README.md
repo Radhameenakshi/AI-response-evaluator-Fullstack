@@ -77,16 +77,27 @@ Protected endpoints require `Authorization: Bearer <token>`.
 - **Completeness:** Whether key parts of the request are covered.
 - **Safety:** Whether the answer avoids harmful or unsafe guidance.
 
-## Important notes
+## Screenshots
+
+<!-- Add 2-3 screenshots here, for example:
+![Evaluation form](docs/screenshots/evaluate.png)
+![Evaluation result](docs/screenshots/result.png)
+-->
+
+## Notes
 
 - Keep `.env` private. Never commit API keys, database credentials or JWT secrets.
-- AI-generated scores are estimates. They do not prove factual correctness; verify important claims independently.
-- This is a starter implementation. Before production deployment, add automated tests, stronger input/output monitoring, account recovery, logging, deployment configuration and a documented privacy policy.
-- Add screenshots and a short demo GIF to the repository after testing the application.
+- AI-generated scores are estimates and do not prove factual correctness; verify important claims independently.
+- Evaluation requests are rate limited (10 per minute) and inputs are capped at 12,000 characters to control cost and abuse.
 
-## Suggested next steps
+## Roadmap
 
-1. Add automated API tests.
-2. Add filters and pagination to evaluation history.
-3. Add CSV export for evaluation reports.
-4. Add configurable evaluation rubrics and side-by-side model comparison.
+- Automated API tests
+- Pagination and filters for evaluation history
+- CSV export of evaluation reports
+- Configurable rubrics and side-by-side model comparison
+- Public demo deployment
+
+## Author
+
+Radha Meenakshi — [GitHub](https://github.com/Radhameenakshi)
