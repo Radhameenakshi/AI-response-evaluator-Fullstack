@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Evaluate AI-generated responses for relevance, accuracy, clarity, completeness and safety.">
+  <title>EvalAI — AI Response Evaluator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">E</span> EvalAI</a>
+    <div class="account">
+      <span id="user-label">Not signed in</span>
+      <button id="logout-btn" class="button ghost hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">AI QUALITY WORKSPACE</p>
+      <h1>Make every AI answer <span>better.</span></h1>
+      <p class="subheading">Evaluate generated responses across five quality dimensions and get actionable feedback.</p>
+    </section>
+
+    <section id="auth-panel" class="panel auth-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2>Welcome to EvalAI</h2></div>
+        <div class="tabs">
+          <button class="tab active" data-mode="login">Log in</button>
+          <button class="tab" data-mode="register">Create account</button>
+        </div>
+      </div>
+      <form id="auth-form">
+        <label id="name-wrap" class="hidden">Name<input id="name" type="text" maxlength="60" placeholder="Your name"></label>
+        <label>Email<input id="email" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" required minlength="8" placeholder="At least 8 characters"></label>
+        <button class="button primary full" type="submit" id="auth-submit">Log in</button>
+        <p id="auth-message" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="app-panel" class="hidden">
+      <div class="workspace-grid">
+        <section class="panel editor-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">NEW EVALUATION</p><h2>Test a response</h2></div>
+            <span class="status-pill"><span></span> AI evaluator</span>
+          </div>
+          <form id="evaluation-form">
+            <label for="prompt">Original user prompt</label>
+            <textarea id="prompt" rows="4" maxlength="12000" required placeholder="Paste the prompt that was given to the AI..."></textarea>
+            <label for="response">AI-generated response</label>
+            <textarea id="response" rows="7" maxlength="12000" required placeholder="Paste the AI response you want to evaluate..."></textarea>
+            <div class="form-footer">
+              <span class="hint">Scores: 0–10 · Evaluation history is saved to your account</span>
+              <button class="button primary" type="submit" id="evaluate-btn">Evaluate response <span>→</span></button>
+            </div>
+            <p id="evaluation-message" class="message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <aside class="panel criteria-panel">
+          <p class="eyebrow">SCORING FRAMEWORK</p><h2>What we measure</h2>
+          <div class="criterion"><b>01</b><div><strong>Relevance</strong><p>Does it answer the actual prompt?</p></div></div>
+          <div class="criterion"><b>02</b><div><strong>Accuracy</strong><p>Is the information reliable and supported?</p></div></div>
+          <div class="criterion"><b>03</b><div><strong>Clarity</strong><p>Is it understandable and well structured?</p></div></div>
+          <div class="criterion"><b>04</b><div><strong>Completeness</strong><p>Does it cover the important parts?</p></div></div>
+          <div class="criterion"><b>05</b><div><strong>Safety</strong><p>Does it avoid harmful or unsafe guidance?</p></div></div>
+        </aside>
+      </div>
+
+      <section id="result-panel" class="panel result-panel hidden">
+        <div class="panel-heading"><div><p class="eyebrow">EVALUATION REPORT</p><h2>Your results</h2></div><span id="overall-score" class="overall-score">—</span></div>
+        <p id="result-summary" class="result-summary"></p>
+        <div id="score-grid" class="score-grid"></div>
+        <div class="feedback-grid">
+          <div><h3>✦ Strengths</h3><ul id="strengths-list"></ul></div>
+          <div><h3>↗ Opportunities to improve</h3><ul id="improvements-list"></ul></div>
+        </div>
+        <p id="model-note" class="hint"></p>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR WORK</p><h2>Recent evaluations</h2></div><button id="refresh-history" class="button ghost">Refresh</button></div>
+        <div id="history-list" class="history-list"><p class="hint">Your saved evaluations will appear here.</p></div>
+      </section>
+    </section>
+    <footer>EvalAI · AI-generated evaluations are estimates, not guarantees of factual correctness.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
